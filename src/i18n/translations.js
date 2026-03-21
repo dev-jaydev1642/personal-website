@@ -14,6 +14,7 @@ const translations = {
         'Detail-oriented developer building scalable, user-centric applications across frontend and backend.',
       viewWork: 'View My Work',
       getInTouch: 'Get in Touch',
+      downloadCV: 'Download CV',
     },
     about: {
       heading: 'About',
@@ -86,6 +87,7 @@ const translations = {
         'स्केलेबल, उपयोगकर्ता-केंद्रित अनुप्रयोग बनाने वाला विस्तार-उन्मुख डेवलपर।',
       viewWork: 'मेरा काम देखें',
       getInTouch: 'संपर्क करें',
+      downloadCV: 'CV डाउनलोड करें',
     },
     about: {
       heading: 'परिचय',
