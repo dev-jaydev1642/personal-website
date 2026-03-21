@@ -1,0 +1,6 @@
+export const NAME = 'Jaydevsinh Chauhan'
+export const INITIALS = 'JC'
+export const LOCATION = 'Pune, India'
+export const EMAIL = 'jaydevchauhan2000@gmail.com'
+export const LINKEDIN_URL = 'https://linkedin.com/in/jaydevsinh-chauhan-b86b3217b'
+export const OFFICE_MAPS_URL = 'https://www.google.com/maps/search/Qualys+Pune'
