@@ -26,6 +26,9 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 
+# CV / resume — keep local only, deployed via netlify CLI
+public/*.pdf
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

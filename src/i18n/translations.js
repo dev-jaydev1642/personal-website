@@ -25,6 +25,8 @@ const translations = {
       heading: 'Experience',
       qualys: {
         bullet1: 'Development and maintenance of Qualys VMDR product',
+        bullet2: 'Developed framework for Qualys Query Language Token Standardization feature for VMDR product',
+        bullet3: 'Developed multiple high value features for Enterprise TruRisk Management TruLens product',
       },
       cw2: {
         bullet1: 'Developed framework for alert-ticket workflow for CW SaaS Backup product',
@@ -98,6 +100,8 @@ const translations = {
       heading: 'अनुभव',
       qualys: {
         bullet1: 'Qualys VMDR उत्पाद का विकास और रखरखाव',
+        bullet2: 'VMDR उत्पाद के लिए Qualys Query Language Token Standardization फीचर का फ्रेमवर्क विकसित किया',
+        bullet3: 'Enterprise TruRisk Management TruLens उत्पाद के लिए कई महत्वपूर्ण फीचर विकसित किए',
       },
       cw2: {
         bullet1: 'CW SaaS बैकअप उत्पाद के लिए अलर्ट-टिकट वर्कफ़्लो का फ्रेमवर्क विकसित किया',

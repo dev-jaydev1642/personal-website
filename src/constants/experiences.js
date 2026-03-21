@@ -7,6 +7,8 @@ export const experiences = [
     period: 'Aug 2025 – Present',
     bulletKeys: [
       'experience.qualys.bullet1',
+      'experience.qualys.bullet2',
+      'experience.qualys.bullet3',
     ],
     tags: ['Spring Boot', 'Java', 'React.js', 'Redux', 'JavaScript', 'HTML/CSS'],
   },
