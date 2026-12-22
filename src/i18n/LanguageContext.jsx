@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import translations from './translations'
 
 const LanguageContext = createContext()
@@ -14,7 +14,11 @@ export function LanguageProvider({ children }) {
     localStorage.setItem('lang', next)
   }
 
-  // t('nav.about') → translations[lang].nav.about
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
+  // t('nav.work') → translations[lang].nav.work, which may also be a list or an object
   const t = (key) => {
     const keys = key.split('.')
     let value = translations[lang]

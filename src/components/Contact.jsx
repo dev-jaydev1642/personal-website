@@ -1,48 +1,40 @@
-import useScrollReveal from '../hooks/useScrollReveal'
+import { useState } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { useTranslation } from '../i18n/LanguageContext'
-import { EMAIL, LINKEDIN_URL } from '../constants/personal'
+import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../constants/personal'
+import Section from './Section'
 
 export default function Contact() {
-  const [ref, isVisible] = useScrollReveal()
   const { t } = useTranslation()
+  const [copied, setCopied] = useState(false)
+  const link = 'inline-flex items-center min-h-[44px] text-ink underline decoration-line decoration-2 underline-offset-8 hover:decoration-amber'
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // the address is on the page and can be selected
+    }
+  }
 
   return (
-    <section id="contact" className="py-20 px-6 bg-gray-50 dark:bg-gray-950">
-      <div className="max-w-4xl mx-auto text-center">
-        <div
-          ref={ref}
-          className={`transition-opacity duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <h2 className="font-heading text-3xl text-gray-900 dark:text-white mb-4">
-            {t('contact.heading')}
-          </h2>
-          <p className="text-gray-600 dark:text-gray-300 mb-10 max-w-md mx-auto leading-relaxed">
-            {t('contact.description')}
-          </p>
-          <div className="flex gap-6 justify-center">
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-[#0A66C2] hover:[filter:drop-shadow(0_0_8px_#0A66C2)] transition-all duration-200"
-            >
-              <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              aria-label="Email"
-              className="text-[#EA4335] hover:[filter:drop-shadow(0_0_8px_#EA4335)] transition-all duration-200"
-            >
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-            </a>
-          </div>
-        </div>
+    <Section id="contact" label={t('contact.label')} heading={t('contact.heading')}>
+      <p className="-mt-4 text-lg text-soft">{t('contact.description')}</p>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <a href={`mailto:${EMAIL}`} className="text-xl sm:text-3xl font-bold tracking-tight text-amber hover:underline underline-offset-8 [overflow-wrap:anywhere]">{EMAIL}</a>
+        <Button variant="outline" size="lg" onClick={copy} aria-live="polite">
+          {copied ? <Check /> : <Copy />}
+          {copied ? t('contact.copied') : t('contact.copy')}
+        </Button>
       </div>
-    </section>
+      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a>
+        <a href={CV_URL} download className={link}>{t('hero.cv')}</a>
+      </div>
+    </Section>
   )
 }

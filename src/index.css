@@ -2,6 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --page: 247 248 250;
+  --card: 255 255 255;
+  --line: 217 222 230;
+  --ink: 18 22 30;
+  --soft: 84 94 110;
+  --on: 255 255 255;
+  --blue: 42 92 200;
+  --green: 13 116 80;
+  --amber: 158 88 0;
+  --coral: 184 62 46;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: 13 14 18;
+  --card: 21 26 33;
+  --line: 38 45 56;
+  --ink: 243 244 248;
+  --soft: 146 155 171;
+  --on: 13 14 18;
+  --blue: 122 162 247;
+  --green: 38 176 122;
+  --amber: 240 163 43;
+  --coral: 232 116 97;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
